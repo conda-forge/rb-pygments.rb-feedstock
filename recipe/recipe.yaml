@@ -51,3 +51,4 @@ about:
 extra:
   recipe-maintainers:
     - ajaypnair09
+    - conda-forge/ruby
