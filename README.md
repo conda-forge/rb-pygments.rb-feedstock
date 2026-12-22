@@ -192,4 +192,5 @@ Feedstock Maintainers
 =====================
 
 * [@ajaypnair09](https://github.com/ajaypnair09/)
+* [@conda-forge/ruby](https://github.com/orgs/conda-forge/teams/ruby/)
 
