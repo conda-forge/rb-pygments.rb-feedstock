@@ -1,0 +1,53 @@
+schema_version: 1
+
+context:
+  name: pygments.rb
+  version: "5.0.0"
+  # needs logger ~>1.7, which Ruby only bundles since 4.0
+  ruby_min: "4.0"
+
+package:
+  name: rb-pygments.rb
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 33b3b0a0da0b4b5d12cedbb2b355b0685bb0a545fb7efb29868945c18148ef6e
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies -n $PREFIX/bin ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+    - python
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/pygments.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r pygments.rb -e 'exit 0'
+      - 'ruby -r pygments -e ''abort "highlight failed" unless Pygments.highlight("puts 1", lexer: "ruby").include?("highlight")'''
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+
+about:
+  homepage: https://rubygems.org/gems/pygments.rb
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE
+  summary: pygments.rb is a Ruby wrapper for Pygments syntax highlighter
+  documentation: https://www.rubydoc.info/gems/pygments.rb
+  repository: https://github.com/pygments/pygments.rb
+
+extra:
+  recipe-maintainers:
+    - ajaypnair09
